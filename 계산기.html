@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>모바일 포켓 계산기</title>
+    <style>
+        /* 모바일 환경을 고려한 스타일 */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; padding: 0; height: 100vh; 
+            display: flex; justify-content: center; align-items: center; 
+            background-color: #1c1c1e; font-family: -apple-system, sans-serif;
+        }
+        .calculator { width: 90%; max-width: 360px; background: #000; padding: 20px; border-radius: 30px; }
+        
+        /* 결과 화면: 모바일에서 크게 보이도록 설정 */
+        #display { 
+            width: 100%; height: 100px; border: none; background: none;
+            color: white; font-size: 4rem; text-align: right; 
+            padding: 10px; margin-bottom: 10px; outline: none;
+        }
+
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        
+        /* 버튼: 손가락으로 누르기 편한 크기(최소 44px 이상) */
+        button { 
+            aspect-ratio: 1 / 1; border-radius: 50%; border: none; 
+            font-size: 1.5rem; font-weight: 500; cursor: pointer; 
+            transition: filter 0.1s;
+        }
+        button:active { filter: brightness(1.5); }
+
+        .num { background-color: #333; color: white; }
+        .op { background-color: #ff9f0a; color: white; }
+        .func { background-color: #a5a5a5; color: black; }
+        .zero { grid-column: span 2; aspect-ratio: auto; border-radius: 50px; text-align: left; padding-left: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly placeholder="0">
+    <div class="buttons">
+        <button class="func" onclick="clearDisplay()">AC</button>
+        <button class="func" onclick="deleteLast()">C</button>
+        <button class="func" onclick="appendToDisplay('%')">%</button>
+        <button class="op" onclick="appendToDisplay('/')">÷</button>
+
+        <button class="num" onclick="appendToDisplay('7')">7</button>
+        <button class="num" onclick="appendToDisplay('8')">8</button>
+        <button class="num" onclick="appendToDisplay('9')">9</button>
+        <button class="op" onclick="appendToDisplay('*')">×</button>
+
+        <button class="num" onclick="appendToDisplay('4')">4</button>
+        <button class="num" onclick="appendToDisplay('5')">5</button>
+        <button class="num" onclick="appendToDisplay('6')">6</button>
+        <button class="op" onclick="appendToDisplay('-')">−</button>
+
+        <button class="num" onclick="appendToDisplay('1')">1</button>
+        <button class="num" onclick="appendToDisplay('2')">2</button>
+        <button class="num" onclick="appendToDisplay('3')">3</button>
+        <button class="op" onclick="appendToDisplay('+')">+</button>
+
+        <button class="num zero" onclick="appendToDisplay('0')">0</button>
+        <button class="num" onclick="appendToDisplay('.')">.</button>
+        <button class="op" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function appendToDisplay(input) {
+        if(display.value === "Error") display.value = "";
+        display.value += input;
+    }
+
+    function clearDisplay() { display.value = ""; }
+    
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            // 퍼센트 계산 대응 및 안전한 수식 계산
+            let expression = display.value.replace(/%/g, '/100');
+            display.value = eval(expression);
+        } catch (e) {
+            display.value = "Error";
+        }
+    }
+</script>
+</body>
+</html>
